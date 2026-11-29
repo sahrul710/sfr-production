@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SFR Production Admin</title>
+    <!-- SheetJS: library untuk import dan export Excel (butuh internet saat dibuka) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ========== APLIKASI ========== -->
+    <div class="app" id="app">
+      <aside class="side">
+        <div class="brand">
+          <span class="logo sm">SFR</span><span>Production Admin</span>
+        </div>
+        <nav id="nav"></nav>
+        <div class="filebox noprint" id="fileBox"></div>
+      </aside>
+
+      <main id="main">
+        <!-- Dashboard -->
+        <section class="page" id="pg-dash">
+          <div class="head">
+            <div>
+              <h1>Dashboard</h1>
+              <p class="sub">
+                Ringkasan produksi. Angka dan grafik otomatis mengikuti data
+                yang tersimpan.
+              </p>
+            </div>
+            <button class="btn dng sm" data-act="reset">
+              Hapus Semua Data
+            </button>
+          </div>
+          <div class="cards" id="dCards"></div>
+          <div class="grid2">
+            <div class="panel pad">
+              <h2>Status Unit</h2>
+              <div id="dChart"></div>
+              <p class="mut" id="dInfo"></p>
+            </div>
+            <div class="panel pad">
+              <h2>Data Produksi Terbaru</h2>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>No Unit</th>
+                      <th>Produk</th>
+                      <th>Progres</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dRecent"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Laporan -->
+        <section class="page" id="pg-lap">
+          <div class="noprint">
+            <h1>Laporan Produksi</h1>
+            <p class="sub">Rekap administrasi produksi berdasarkan periode.</p>
+          </div>
+          <div class="printhead">
+            <h2>Laporan Produksi - SFR Production Admin</h2>
+            <p id="lPer"></p>
+          </div>
+          <div class="toolbar">
+            <label class="fl">Dari <input type="date" id="lFrom" /></label>
+            <label class="fl">Sampai <input type="date" id="lTo" /></label>
+            <button class="btn pri" data-act="lapx">Export Excel</button>
+            <button class="btn" data-act="lapfull">
+              Export Laporan Lengkap
+            </button>
+            <button class="btn" data-act="print">Cetak Laporan</button>
+          </div>
+          <div class="cards" id="lCards"></div>
+          <h2>Daftar Unit Produksi</h2>
+          <div class="panel scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>No Unit</th>
+                  <th>Produk</th>
+                  <th>No SPK/WO</th>
+                  <th>Progres</th>
+                  <th>Status</th>
+                  <th>Target Selesai</th>
+                  <th>Total Jam</th>
+                </tr>
+              </thead>
+              <tbody id="lUnits"></tbody>
+            </table>
+          </div>
+          <h2>Ringkasan Penggunaan Material</h2>
+          <div class="panel scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Nama Material</th>
+                  <th>Satuan</th>
+                  <th>Total Jumlah</th>
+                </tr>
+              </thead>
+              <tbody id="lMat"></tbody>
+            </table>
+          </div>
+        </section>
+        <!-- Halaman Data Produksi, Material, Jam Kerja, dan Riwayat dibuat otomatis oleh JavaScript -->
+      </main>
+    </div>
+
+    <!-- Form tambah/edit (dipakai bersama oleh semua menu) -->
+    <dialog id="dlg">
+      <form id="form">
+        <h2 id="ft"></h2>
+        <div class="fgrid" id="fbody"></div>
+        <div class="err" id="ferr" role="alert"></div>
+        <div class="foot">
+          <button type="button" class="btn" id="fcancel">Batal</button
+          ><button class="btn pri">Simpan</button>
+        </div>
+      </form>
+    </dialog>
+    <input type="file" id="file" accept=".xlsx,.xls" hidden />
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
